@@ -6,6 +6,9 @@ document.addEventListener('DOMContentLoaded', function() {
     initContactForm();
     initAnimations();
     initGallery();
+    initLazyLoading();
+    initBackToTop();
+    initTypingAnimation();
 });
 
 // Navbar functionality
@@ -371,11 +374,47 @@ function initBackToTop() {
     });
 }
 
-// Initialize additional features
-document.addEventListener('DOMContentLoaded', function() {
-    initLazyLoading();
-    initBackToTop();
-});
+// Typing animation for hero section
+function initTypingAnimation() {
+    const typingText = document.getElementById('typing-text');
+    if (!typingText) return;
+
+    const words = ["Stil", "Kalite", "Zarafet", "Modern"];
+    let i = 0;
+    let timer;
+
+    function typingEffect() {
+        let word = words[i].split("");
+        const loopTyping = function() {
+            if (word.length > 0) {
+                typingText.innerHTML += word.shift();
+            } else {
+                setTimeout(deletingEffect, 1000); // Pause before deleting
+                return false;
+            };
+            timer = setTimeout(loopTyping, 150);
+        };
+        loopTyping();
+    };
+
+    function deletingEffect() {
+        let word = words[i].split("");
+        const loopDeleting = function() {
+            if (word.length > 0) {
+                word.pop();
+                typingText.innerHTML = word.join("");
+            } else {
+                i = (i + 1) % words.length; // Cycle through words
+                typingEffect();
+                return false;
+            };
+            timer = setTimeout(loopDeleting, 75);
+        };
+        loopDeleting();
+    };
+
+    typingEffect();
+}
 
 // Performance optimization
 window.addEventListener('load', function() {
@@ -391,4 +430,4 @@ window.addEventListener('load', function() {
         const img = new Image();
         img.src = src;
     });
-}); 
+});
