@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ak-hosting.github.io/ak-barber/sitemap.xml
